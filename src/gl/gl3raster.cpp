@@ -549,14 +549,28 @@ rasterUnlock(Raster *raster, int32 level)
 					memcpy(natras->backingStore->levels[level].data, raster->pixels,
 						natras->backingStore->levels[level].size);
 				}
-			}else{
+			}
+#ifdef ANDROID
+			bool shouldRenderTexImage = (level == 0);
+#else
+			bool shouldRenderTexImage = (!natras->isCompressed);
+#endif
+
+			if(shouldRenderTexImage)
+			{
 				glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 				glTexImage2D(GL_TEXTURE_2D, level, natras->internalFormat,
 					     raster->width, raster->height,
 					     0, natras->format, natras->type, raster->pixels);
 			}
-			if(level == 0 && natras->autogenMipmap)
+#ifdef ANDROID
+			bool shouldGenerateGlMipmap = true;
+#else
+			bool shouldGenerateGlMipmap = (level == 0 && natras->autogenMipmap);
+#endif
+			if(shouldGenerateGlMipmap)
 				glGenerateMipmap(GL_TEXTURE_2D);
+
 			bindTexture(prev);
 		}
 		break;

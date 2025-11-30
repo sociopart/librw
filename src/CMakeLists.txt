@@ -196,6 +196,12 @@ if(LIBRW_PLATFORM_GL3)
             PRIVATE
                 OpenGL::GL
         )
+    elseif(ANDROID)
+        target_link_libraries(librw 
+            PRIVATE 
+                GLESv3 
+                EGL
+        )
     else()
         message(FATAL_ERROR "find_package(OpenGL) failed.")
     endif()

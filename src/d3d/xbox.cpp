@@ -639,7 +639,7 @@ rasterLock(Raster *raster, int32 level, int32 lockMode)
 }
 
 void
-rasterUnlock(Raster *raster, int32 level)
+rasterUnlock(Raster *raster, int32 )
 {
 	raster->width = raster->originalWidth;
 	raster->height = raster->originalHeight;

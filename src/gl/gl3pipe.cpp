@@ -48,7 +48,7 @@ destroyNativeData(void *object, int32, int32)
 }
 
 static InstanceDataHeader*
-instanceMesh(rw::ObjPipeline *rwpipe, Geometry *geo)
+instanceMesh(rw::ObjPipeline *, Geometry *geo)
 {
 	InstanceDataHeader *header = rwNewT(InstanceDataHeader, 1, MEMDUR_EVENT | ID_GEOMETRY);
 	MeshHeader *meshh = geo->meshHeader;
@@ -130,7 +130,7 @@ instance(rw::ObjPipeline *rwpipe, Atomic *atomic)
 }
 
 static void
-uninstance(rw::ObjPipeline *rwpipe, Atomic *atomic)
+uninstance(rw::ObjPipeline *, Atomic *)
 {
 	assert(0 && "can't uninstance");
 }
@@ -288,7 +288,7 @@ defaultInstanceCB(Geometry *geo, InstanceDataHeader *header, bool32 reinstance)
 	// Texture coordinates
 	for(int32 n = 0; n < geo->numTexCoordSets; n++){
 		if(!reinstance || geo->lockedSinceInst&(Geometry::LOCKTEXCOORDS<<n)){
-			for(a = attribs; a->index != ATTRIB_TEXCOORDS0+n; a++)
+			for(a = attribs; a->index != ATTRIB_TEXCOORDS0+static_cast<uint32>(n); a++)
 				;
 			instTexCoords(VERT_FLOAT2, verts + a->offset,
 				geo->texCoords[n],
@@ -310,7 +310,7 @@ defaultInstanceCB(Geometry *geo, InstanceDataHeader *header, bool32 reinstance)
 }
 
 void
-defaultUninstanceCB(Geometry *geo, InstanceDataHeader *header)
+defaultUninstanceCB(Geometry *, InstanceDataHeader *)
 {
 	assert(0 && "can't uninstance");
 }

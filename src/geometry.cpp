@@ -494,22 +494,6 @@ Geometry::generateTriangles(int8 *adc)
 	}
 }
 
-static void
-dumpMesh(Mesh *m)
-{
-	for(uint32 i = 0; i < m->numIndices-2; i++) 
-//		if(i % 2)
-//			printf("%3d %3d %3d\n",
-//				m->indices[i+1],
-//				m->indices[i],
-//				m->indices[i+2]);
-//		else
-			printf("%d %d %d\n",
-				m->indices[i],
-				m->indices[i+1],
-				m->indices[i+2]);
-}
-
 void
 Geometry::buildMeshes(void)
 {

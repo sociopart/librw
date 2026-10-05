@@ -48,7 +48,7 @@ int32 textureModuleOffset;
 #define TEXTUREGLOBAL(v) (PLUGINOFFSET(TextureGlobals, engine, textureModuleOffset)->v)
 
 static void*
-textureOpen(void *object, int32 offset, int32 size)
+textureOpen(void *object, int32 offset, int32 )
 {
 	TexDictionary *texdict;
 	textureModuleOffset = offset;
@@ -64,7 +64,7 @@ textureOpen(void *object, int32 offset, int32 size)
 	return object;
 }
 static void*
-textureClose(void *object, int32 offset, int32 size)
+textureClose(void *object, int32 , int32 )
 {
 	FORLIST(lnk, TEXTUREGLOBAL(texDicts))
 		TexDictionary::fromLink(lnk)->destroy();
@@ -524,35 +524,35 @@ Texture::streamGetSizeNative(void)
 int32 anisotOffset;
 
 static void*
-createAnisot(void *object, int32 offset, int32)
+createAnisot(void *object, int32 , int32)
 {
 	*GETANISOTROPYEXT(object) = 1;
 	return object;
 }
 
 static void*
-copyAnisot(void *dst, void *src, int32 offset, int32)
+copyAnisot(void *dst, void *src, int32 , int32)
 {
 	*GETANISOTROPYEXT(dst) = *GETANISOTROPYEXT(src);
 	return dst;
 }
 
 static Stream*
-readAnisot(Stream *stream, int32, void *object, int32 offset, int32)
+readAnisot(Stream *stream, int32, void *object, int32 , int32)
 {
 	*GETANISOTROPYEXT(object) = stream->readI32();
 	return stream;
 }
 
 static Stream*
-writeAnisot(Stream *stream, int32, void *object, int32 offset, int32)
+writeAnisot(Stream *stream, int32, void *object, int32 , int32)
 {
 	stream->writeI32(*GETANISOTROPYEXT(object));
 	return stream;
 }
 
 static int32
-getSizeAnisot(void *object, int32 offset, int32)
+getSizeAnisot(void *object, int32 , int32)
 {
 	if(*GETANISOTROPYEXT(object) == 1)
 		return 0;

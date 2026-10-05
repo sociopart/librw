@@ -75,17 +75,6 @@ HAnimHierarchy::destroy(void)
 }
 
 static Frame*
-findById(Frame *f, int32 id)
-{
-	if(f == nil) return nil;
-	HAnimData *hanim = HAnimData::get(f);
-	if(hanim->id >= 0 && hanim->id == id) return f;
-	Frame *ff = findById(f->next, id);
-	if(ff) return ff;
-	return findById(f->child, id);
-}
-
-static Frame*
 findUnattachedById(HAnimHierarchy *hier, Frame *f, int32 id)
 {
 	if(f == nil) return nil;
@@ -100,7 +89,6 @@ void
 HAnimHierarchy::attachByIndex(int32 idx)
 {
 	int32 id = this->nodeInfo[idx].id;
-//	Frame *f = findById(this->parentFrame, id);
 	Frame *f = findUnattachedById(this, this->parentFrame, id);
 	if(f)
 		this->nodeInfo[idx].frame = f;
@@ -371,7 +359,7 @@ assert(t >= in1->time && t <= in2->time);
 }
 
 static void*
-hanimOpen(void *object, int32 offset, int32 size)
+hanimOpen(void *object, int32 , int32 )
 {
 	AnimInterpolatorInfo *info = rwNewT(AnimInterpolatorInfo, 1, MEMDUR_GLOBAL | ID_HANIM);
 	info->id = 1;
@@ -391,7 +379,7 @@ hanimOpen(void *object, int32 offset, int32 size)
 }
 
 static void*
-hanimClose(void *object, int32 offset, int32 size)
+hanimClose(void *object, int32 , int32 )
 {
 	AnimInterpolatorInfo::unregisterInterp(AnimInterpolatorInfo::find(1));
 	return object;

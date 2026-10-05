@@ -161,7 +161,7 @@ skinInstanceCB(Geometry *geo, InstanceDataHeader *header, bool32 reinstance)
 	// Texture coordinates
 	for(int32 n = 0; n < geo->numTexCoordSets; n++){
 		if(!reinstance || geo->lockedSinceInst&(Geometry::LOCKTEXCOORDS<<n)){
-			for(a = attribs; a->index != ATTRIB_TEXCOORDS0+n; a++)
+			for(a = attribs; a->index != ATTRIB_TEXCOORDS0+static_cast<uint32>(n); a++)
 				;
 			instTexCoords(VERT_FLOAT2, verts + a->offset,
 				geo->texCoords[n],
@@ -203,7 +203,7 @@ skinInstanceCB(Geometry *geo, InstanceDataHeader *header, bool32 reinstance)
 }
 
 void
-skinUninstanceCB(Geometry *geo, InstanceDataHeader *header)
+skinUninstanceCB(Geometry *, InstanceDataHeader *)
 {
 	assert(0 && "can't uninstance");
 }

@@ -58,9 +58,9 @@ materialPDSRights(void *object, int32, int32, uint32 data)
 //	printf("mat pds: %x %x %x\n", data, m->pipeline->pluginID, m->pipeline->pluginData);
 }
 
-static void *pdsOpen(void *object, int32 offset, int32 size) { return object; }
+static void *pdsOpen(void *object, int32 , int32 ) { return object; }
 static void*
-pdsClose(void *object, int32 offset, int32 size)
+pdsClose(void *object, int32 , int32 )
 {
 	// TODO MEMORY: free registered pipelines
 	rwFree(pdsGlobals.pipes);

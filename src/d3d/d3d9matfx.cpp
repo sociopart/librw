@@ -21,7 +21,7 @@ namespace d3d9 {
 using namespace d3d;
 
 #ifndef RW_D3D9
-void matfxRenderCB_Shader(Atomic *atomic, InstanceDataHeader *header) {}
+void matfxRenderCB_Shader(Atomic *, InstanceDataHeader *) {}
 #else
 
 static void *matfx_env_amb_VS;

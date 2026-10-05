@@ -467,7 +467,7 @@ rasterLock(Raster *raster, int32 level, int32 lockMode)
 			if(natras->isCompressed){
 				if(natras->backingStore){
 					assert(level < natras->backingStore->numlevels);
-					assert(allocSz >= natras->backingStore->levels[level].size);
+					assert(allocSz >= static_cast<uint32>(natras->backingStore->levels[level].size));
 					memcpy(px, natras->backingStore->levels[level].data, allocSz);
 				}else{
 					// GLES is losing here
@@ -480,7 +480,7 @@ rasterLock(Raster *raster, int32 level, int32 lockMode)
 				glGenFramebuffers(1, &fbo);
 				bindFramebuffer(fbo);
 				glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, natras->texid, 0);
-				GLenum e = glCheckFramebufferStatus(GL_FRAMEBUFFER);
+				glCheckFramebufferStatus(GL_FRAMEBUFFER);
 assert(natras->format == GL_RGBA);
 				glReadPixels(0, 0, raster->width, raster->height, natras->format, natras->type, px);
 //e = glGetError(); printf("GL err4 %x (%x)\n", e, natras->format);
@@ -793,7 +793,6 @@ rasterToImage(Raster *raster)
 		return nil;
 	}
 		
-	uint8 *in, *out;
 	image = Image::create(raster->width, raster->height, depth);
 	image->allocate();
 
@@ -944,7 +943,6 @@ readNativeTexture(Stream *stream)
 	}
 
 	Raster *raster;
-	Gl3Raster *natras;
 	if(flags & 2){
 		if(!gl3Caps.dxtSupported){
 			tex->destroy();
@@ -957,7 +955,6 @@ readNativeTexture(Stream *stream)
 		raster = Raster::create(width, height, depth, format | Raster::TEXTURE, PLATFORM_GL3);
 	}
 	assert(raster);
-	natras = GETGL3RASTEREXT(raster);
 	tex->raster = raster;
 
 	uint32 size;

@@ -780,7 +780,7 @@ createNativeRaster(void *object, int32 offset, int32)
 }
 
 static void*
-destroyNativeRaster(void *object, int32 offset, int32)
+destroyNativeRaster(void *object, int32 , int32)
 {
 	// TODO:
 	return object;
@@ -816,11 +816,6 @@ Texture::upload(void)
 		return;
 	}
 
-	static GLenum filter[] = {
-		0, GL_NEAREST, GL_LINEAR,
-		   GL_NEAREST_MIPMAP_NEAREST, GL_LINEAR_MIPMAP_NEAREST,
-		   GL_NEAREST_MIPMAP_LINEAR,  GL_LINEAR_MIPMAP_LINEAR
-	};
 	static GLenum filternomip[] = {
 		0, GL_NEAREST, GL_LINEAR,
 		   GL_NEAREST, GL_LINEAR,

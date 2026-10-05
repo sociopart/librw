@@ -93,7 +93,7 @@ closeIm2D(void)
 static Im2DVertex tmpprimbuf[3];
 
 void
-im2DRenderLine(void *vertices, int32 numVertices, int32 vert1, int32 vert2)
+im2DRenderLine(void *vertices, int32 , int32 vert1, int32 vert2)
 {
 	Im2DVertex *verts = (Im2DVertex*)vertices;
 	tmpprimbuf[0] = verts[vert1];
@@ -102,7 +102,7 @@ im2DRenderLine(void *vertices, int32 numVertices, int32 vert1, int32 vert2)
 }
 
 void
-im2DRenderTriangle(void *vertices, int32 numVertices, int32 vert1, int32 vert2, int32 vert3)
+im2DRenderTriangle(void *vertices, int32 , int32 vert1, int32 vert2, int32 vert3)
 {
 	Im2DVertex *verts = (Im2DVertex*)vertices;
 	tmpprimbuf[0] = verts[vert1];
@@ -261,7 +261,7 @@ im3DTransform(void *vertices, int32 numVertices, Matrix *world, uint32 flags)
 	setWorldMatrix(world);
 	if(flags & im3d::LIGHTING){
 		setMaterial(im3dMaterialColor, im3dSurfaceProps);
-		int32 vsBits = lightingCB();
+		lightingCB();
 		defaultShader_fullLight->use();
 	}else
 		im3dShader->use();

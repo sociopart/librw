@@ -32,7 +32,7 @@ int32 rasterModuleOffset;
 #define RASTERGLOBAL(v) (PLUGINOFFSET(RasterGlobals, engine, rasterModuleOffset)->v)
 
 static void*
-rasterOpen(void *object, int32 offset, int32 size)
+rasterOpen(void *object, int32 offset, int32 )
 {
 	int i;
 	rasterModuleOffset = offset;
@@ -43,7 +43,7 @@ rasterOpen(void *object, int32 offset, int32 size)
 }
 
 static void*
-rasterClose(void *object, int32 offset, int32 size)
+rasterClose(void *object, int32 , int32 )
 {
 	return object;
 }

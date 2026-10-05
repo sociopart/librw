@@ -88,6 +88,7 @@ int vertFormatMap[] = {
 void*
 createIndexBuffer(uint32 length, bool dynamic)
 {
+	(void)dynamic;
 #ifdef RW_D3D9
 	IDirect3DIndexBuffer9 *ibuf;
 	if(dynamic)
@@ -148,6 +149,7 @@ unlockIndices(void *indexBuffer)
 void*
 createVertexBuffer(uint32 length, uint32 fvf, bool dynamic)
 {
+	(void)dynamic;
 #ifdef RW_D3D9
 	IDirect3DVertexBuffer9 *vbuf;
 	if(dynamic)
@@ -209,6 +211,7 @@ unlockVertices(void *vertexBuffer)
 void*
 createTexture(int32 width, int32 height, int32 numlevels, uint32 usage, uint32 format)
 {
+	(void)usage;
 #ifdef RW_D3D9
 	IDirect3DTexture9 *tex;
 	d3ddevice->CreateTexture(width, height, numlevels, usage,
@@ -636,7 +639,7 @@ rasterLock(Raster *raster, int32 level, int32 lockMode)
 }
 
 void
-rasterUnlock(Raster *raster, int32 level)
+rasterUnlock(Raster *raster, int32 )
 {
 #if RW_D3D9
 	D3dRaster *natras = GETD3DRASTEREXT(raster);

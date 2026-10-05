@@ -189,7 +189,7 @@ uvAnimLinearApplyCB(void *result, void *frame)
 }
 
 static void
-uvAnimLinearInterpCB(void *out, void *in1, void *in2, float32 t, void *custom)
+uvAnimLinearInterpCB(void *out, void *in1, void *in2, float32 t, void *)
 {
 	UVAnimInterpFrame *intf = (UVAnimInterpFrame*)out;
 	UVAnimKeyFrame *kf1 = (UVAnimKeyFrame*)in1;
@@ -232,7 +232,7 @@ uvAnimParamApplyCB(void *result, void *frame)
 }
 
 static void
-uvAnimParamInterpCB(void *out, void *in1, void *in2, float32 t, void *custom)
+uvAnimParamInterpCB(void *out, void *in1, void *in2, float32 t, void *)
 {
 	UVAnimInterpFrame *intf = (UVAnimInterpFrame*)out;
 	UVAnimKeyFrame *kf1 = (UVAnimKeyFrame*)in1;
@@ -431,12 +431,12 @@ getSizeUVAnim(void *object, int32 offset, int32)
 }
 
 static void*
-uvanimOpen(void *object, int32 offset, int32 size)
+uvanimOpen(void *object, int32 , int32 )
 {
 	registerUVAnimInterpolator();
 	return object;
 }
-static void *uvanimClose(void *object, int32 offset, int32 size) { return object; }
+static void *uvanimClose(void *object, int32 , int32 ) { return object; }
 
 void
 registerUVAnimPlugin(void)

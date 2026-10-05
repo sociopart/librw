@@ -428,12 +428,8 @@ flipDXT1(uint8 *dst, uint8 *src, uint32 width, uint32 height)
 		// used pixels are always at the top
 		// so don't swap the full 4 rows
 		if(height == 2){
-			uint8 *s = src;
-			uint8 *d = dst;
 			for(x = 0; x < bw; x++){
-				flipBlock_half(dst, src);
-				s += 8;
-				d += 8;
+				flipBlock_half(dst + 8*x, src + 8*x);
 			}
 		}else
 			memcpy(dst, src, 8*bw);
@@ -1035,7 +1031,7 @@ Image::registerFileFormat(const char *ext, fileRead read, fileWrite write)
 }
 
 static void*
-imageOpen(void *object, int32 offset, int32 size)
+imageOpen(void *object, int32 offset, int32 )
 {
 	imageModuleOffset = offset;
 	ImageGlobals *g = PLUGINOFFSET(ImageGlobals, engine, imageModuleOffset);
@@ -1046,7 +1042,7 @@ imageOpen(void *object, int32 offset, int32 size)
 }
 
 static void*
-imageClose(void *object, int32 offset, int32 size)
+imageClose(void *object, int32 , int32 )
 {
 	ImageGlobals *g = PLUGINOFFSET(ImageGlobals, engine, imageModuleOffset);
 	int i;

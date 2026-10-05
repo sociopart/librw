@@ -400,7 +400,7 @@ bool32 getAlphaTest(void) { return rwStateCache.alphaTestEnable; }
 static void
 setDepthTest(bool32 enable)
 {
-	if(rwStateCache.ztest != enable){
+	if(rwStateCache.ztest != static_cast<uint32>(enable)){
 		rwStateCache.ztest = enable;
 		if(rwStateCache.zwrite && !enable){
 			// If we still want to write, enable but set mode to always
@@ -417,7 +417,7 @@ static void
 setDepthWrite(bool32 enable)
 {
 	enable = enable ? GL_TRUE : GL_FALSE;
-	if(rwStateCache.zwrite != enable){
+	if(rwStateCache.zwrite != static_cast<uint32>(enable)){
 		rwStateCache.zwrite = enable;
 		if(enable && !rwStateCache.ztest){
 			// Have to switch on ztest so writing can work
@@ -432,10 +432,10 @@ static void
 setAlphaTest(bool32 enable)
 {
 	uint32 shaderfunc;
-	if(rwStateCache.alphaTestEnable != enable){
+	if(rwStateCache.alphaTestEnable != static_cast<uint32>(enable)){
 		rwStateCache.alphaTestEnable = enable;
 		shaderfunc = rwStateCache.alphaTestEnable ? rwStateCache.alphaFunc : ALPHAALWAYS;
-		if(alphaFunc != shaderfunc){
+		if(alphaFunc != static_cast<int32>(shaderfunc)){
 			alphaFunc = shaderfunc;
 			uniformStateDirty[RWGL_ALPHAFUNC] = true;
 			stateDirty = 1;
@@ -450,7 +450,7 @@ setAlphaTestFunction(uint32 function)
 	if(rwStateCache.alphaFunc != function){
 		rwStateCache.alphaFunc = function;
 		shaderfunc = rwStateCache.alphaTestEnable ? rwStateCache.alphaFunc : ALPHAALWAYS;
-		if(alphaFunc != shaderfunc){
+		if(alphaFunc != static_cast<int32>(shaderfunc)){
 			alphaFunc = shaderfunc;
 			uniformStateDirty[RWGL_ALPHAFUNC] = true;
 			stateDirty = 1;
@@ -1375,7 +1375,7 @@ beginUpdate(Camera *cam)
 }
 
 static void
-endUpdate(Camera *cam)
+endUpdate(Camera *)
 {
 }
 
@@ -1416,6 +1416,7 @@ clearCamera(Camera *cam, RGBA *col, uint32 mode)
 static void
 showRaster(Raster *raster, uint32 flags)
 {
+	(void)raster;
 //	glViewport(raster->offsetX, raster->offsetY,
 //		raster->width, raster->height);
 
@@ -1448,7 +1449,6 @@ rasterRenderFast(Raster *raster, int32 x, int32 y)
 	Raster *src = raster;
 	Raster *dst = Raster::getCurrentContext();
 	Gl3Raster *natdst = PLUGINOFFSET(Gl3Raster, dst, nativeRasterOffset);
-	Gl3Raster *natsrc = PLUGINOFFSET(Gl3Raster, src, nativeRasterOffset);
 
 	switch(dst->type){
 	case Raster::NORMAL:

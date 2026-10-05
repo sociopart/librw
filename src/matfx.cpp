@@ -403,7 +403,7 @@ copyMaterialMatFX(void *dst, void *src, int32 offset, int32)
 }
 
 static Stream*
-readMaterialMatFX(Stream *stream, int32, void *object, int32 offset, int32)
+readMaterialMatFX(Stream *stream, int32, void *object, int32 , int32)
 {
 	Material *mat;
 	MatFX *matfx;

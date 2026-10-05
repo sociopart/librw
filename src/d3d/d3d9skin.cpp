@@ -21,8 +21,8 @@ namespace d3d9 {
 using namespace d3d;
 
 #ifndef RW_D3D9
-void skinInstanceCB(Geometry *geo, InstanceDataHeader *header, bool32 reinstance) {}
-void skinRenderCB(Atomic *atomic, InstanceDataHeader *header) {}
+void skinInstanceCB(Geometry *, InstanceDataHeader *, bool32 ) {}
+void skinRenderCB(Atomic *, InstanceDataHeader *) {}
 #else
 
 

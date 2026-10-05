@@ -342,7 +342,7 @@ registerNativeDataPlugin(void)
 }
 
 static InstanceDataHeader*
-instanceMesh(rw::ObjPipeline *rwpipe, Geometry *geo)
+instanceMesh(rw::ObjPipeline *, Geometry *geo)
 {
 	InstanceDataHeader *header = rwNewT(InstanceDataHeader, 1, MEMDUR_EVENT | ID_GEOMETRY);
 	MeshHeader *meshh = geo->meshHeader;

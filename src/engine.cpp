@@ -38,8 +38,8 @@ PluginList Driver::s_plglist[NUM_PLATFORMS];
 
 const char *allocLocation;
 
-void *malloc_h(size_t sz, uint32 hint) { if(sz == 0) return nil; return malloc(sz); }
-void *realloc_h(void *p, size_t sz, uint32 hint) { return realloc(p, sz); }
+void *malloc_h(size_t sz, uint32 ) { if(sz == 0) return nil; return malloc(sz); }
+void *realloc_h(void *p, size_t sz, uint32 ) { return realloc(p, sz); }
 
 struct MemoryBlock
 {
@@ -460,16 +460,16 @@ void showRaster(Raster*,uint32) { }
 void   setRenderState(int32, void*) { }
 void  *getRenderState(int32) { return 0; }
 
-bool32 rasterRenderFast(Raster *raster, int32 x, int32 y) { return 0; }
+bool32 rasterRenderFast(Raster *, int32 , int32 ) { return 0; }
 
 void im2DRenderLine(void*, int32, int32, int32) { }
 void im2DRenderTriangle(void*, int32, int32, int32, int32) { }
 void im2DRenderPrimitive(PrimitiveType, void*, int32) { }
 void im2DRenderIndexedPrimitive(PrimitiveType, void*, int32, void*, int32) { }
 
-void im3DTransform(void *vertices, int32 numVertices, Matrix *world, uint32 flags) { }
-void im3DRenderPrimitive(PrimitiveType primType) { }
-void im3DRenderIndexedPrimitive(PrimitiveType primType, void *indices, int32 numIndices) { }
+void im3DTransform(void *, int32 , Matrix *, uint32 ) { }
+void im3DRenderPrimitive(PrimitiveType ) { }
+void im3DRenderIndexedPrimitive(PrimitiveType , void *, int32 ) { }
 void im3DEnd(void) { }
 
 Raster*
@@ -513,8 +513,8 @@ rasterNumLevels(Raster*)
 }
 
 bool32
-imageFindRasterFormat(Image *img, int32 type,
-	int32 *width, int32 *height, int32 *depth, int32 *format)
+imageFindRasterFormat(Image *, int32 ,
+	int32 *, int32 *, int32 *, int32 *)
 {
 	assert(0 && "imageFindRasterFormat not implemented");
 	return 0;
@@ -535,7 +535,7 @@ rasterToImage(Raster*)
 }
 
 int
-deviceSystem(DeviceReq req, void *arg0, int32 n)
+deviceSystem(DeviceReq req, void *, int32 )
 {
 	switch(req){
 	case DEVICEGETNUMSUBSYSTEMS:

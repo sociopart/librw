@@ -253,7 +253,7 @@ getSizeSkin(void *object, int32 offset, int32)
 }
 
 static Stream*
-readSkinLegacy(Stream *stream, int32 len, void *object, int32, int32)
+readSkinLegacy(Stream *stream, int32 , void *object, int32, int32)
 {
 	Atomic *atomic = (Atomic*)object;
 	Geometry *geometry = atomic->geometry;
@@ -327,7 +327,7 @@ createSkinAtm(void *object, int32 offset, int32)
 }
 
 static void*
-destroySkinAtm(void *object, int32 offset, int32)
+destroySkinAtm(void *object, int32 , int32)
 {
 	return object;
 }

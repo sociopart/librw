@@ -16,7 +16,7 @@ if(NOT SDL2_FOUND)
     find_library(SDL2main_LIBRARY SDL2main)
 
     include(FindPackageHandleStandardArgs)
-    find_package_handle_standard_args(libuv
+    find_package_handle_standard_args(SDL2
         REQUIRED_VARS SDL2_INCLUDE_DIR SDL2_LIBRARY
     )
 
